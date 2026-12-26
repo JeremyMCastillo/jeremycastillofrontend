@@ -1,0 +1,6 @@
+# Cloudflare Pages project for jeremycastillo.net.
+# Builds run on Cloudflare from GitHub: build command `yarn build`,
+# output directory `build` (Node version comes from .nvmrc).
+name = "jeremycastillo-net"
+pages_build_output_dir = "build"
+compatibility_date = "2026-12-01"
