@@ -4,3 +4,10 @@
 name = "jeremycastillo-net"
 pages_build_output_dir = "build"
 compatibility_date = "2026-12-01"
+
+# Build settings for Cloudflare's build image. The lockfile is Yarn 1,
+# and the image defaults to Yarn 4, which refuses to install from it.
+[vars]
+NODE_VERSION = "22"
+YARN_VERSION = "1.22.22"
+NEXT_PUBLIC_STRAPI_API_URL = "https://admin.jeremycastillo.net"
