@@ -26,16 +26,16 @@ const Card = ({ article, route, showDate = false }) => {
   return (
     <Link
       href={`/${route}/${article?.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-blue-600 bg-white/40 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 dark:border-slate-50 dark:bg-white/5"
+      className="group flex h-full flex-row overflow-hidden rounded-2xl border-2 border-blue-600 bg-white/40 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 dark:border-slate-50 dark:bg-white/5"
     >
-      <div className="aspect-[16/9] w-full overflow-hidden bg-blue-600">
+      <div className="aspect-square w-28 shrink-0 self-start overflow-hidden bg-blue-600 sm:w-40">
         <Image
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           image={image}
           alt={hero.image?.alternativeText || ""}
         />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 p-4 sm:gap-2 sm:p-5">
         {date && (
           <time
             dateTime={article.publishedAt}
@@ -44,11 +44,11 @@ const Card = ({ article, route, showDate = false }) => {
             {date}
           </time>
         )}
-        <h3 className="m-0 p-0 font-chivo text-xl font-bold leading-snug text-blue-600 dark:text-slate-50">
+        <h3 className="m-0 p-0 font-chivo text-lg font-bold leading-snug sm:text-xl text-blue-600 dark:text-slate-50">
           {title}
         </h3>
         {article.description && (
-          <p className="m-0 line-clamp-3 text-base leading-relaxed text-gray-700 dark:text-slate-200">
+          <p className="m-0 line-clamp-3 text-sm leading-relaxed sm:text-base text-gray-700 dark:text-slate-200">
             {article.description}
           </p>
         )}
