@@ -28,15 +28,15 @@ const Home = ({ articles, categories, homepage }) => {
   return (
     <Layout categories={categories}>
       <Seo seo={seo} />
-      <div className="md:pl-80 bg-slate-50 dark:bg-blue-600 h-full font-chivo pl-8">
+      <div className="min-h-screen bg-slate-50 px-6 font-chivo dark:bg-blue-600 sm:px-8 md:pl-80 md:pr-12">
         <h1
-          className="text-blue-600 dark:text-slate-50 text-7xl sm:text-8xl py-28 pb-2 font-bold"
+          className="pt-24 pb-2 text-5xl font-bold leading-tight text-blue-600 dark:text-slate-50 sm:text-7xl lg:text-8xl"
           dangerouslySetInnerHTML={{ __html: homepage?.hero.title || "" }}
         ></h1>
-        <p className="mb-48 block pl-2 pr-2 pt-4">
+        <p className="mb-16 block max-w-2xl pt-4 text-lg md:mb-20">
           {homepage?.subtitle || ""}
         </p>
-        <h2 className="text-blue-600 dark:text-slate-50 text-6xl font-bold font-chivo">
+        <h2 className="font-chivo text-4xl font-bold text-blue-600 dark:text-slate-50 sm:text-5xl">
           My Work
         </h2>
         <Articles route="projects" articles={articles} />

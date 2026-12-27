@@ -19,8 +19,10 @@ export default function index({ articles, categories }) {
   return (
     <Layout categories={categories}>
       <Seo seo={seo} />
-      <div className="pl-16 h-full md:pl-80 bg-slate-50 dark:bg-blue-600">
-        <h1 className="sr-only">Projects</h1>
+      <div className="min-h-screen bg-slate-50 px-6 dark:bg-blue-600 sm:px-8 md:pl-80 md:pr-12">
+        <h1 className="pt-24 pb-0 font-chivo text-5xl font-bold text-blue-600 dark:text-slate-50 sm:text-6xl">
+          Projects
+        </h1>
         <Articles route="projects" articles={articles} />
       </div>
     </Layout>

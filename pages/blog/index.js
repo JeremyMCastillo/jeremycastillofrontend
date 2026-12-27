@@ -19,9 +19,11 @@ export default function index({ posts, categories }) {
   return (
     <Layout categories={categories}>
       <Seo seo={seo} />
-      <div className="pl-16 md:pl-80 h-full bg-slate-50 dark:bg-blue-600">
-        <h1 className="sr-only">Blog</h1>
-        <Articles route="blog" articles={posts} />
+      <div className="min-h-screen bg-slate-50 px-6 dark:bg-blue-600 sm:px-8 md:pl-80 md:pr-12">
+        <h1 className="pt-24 pb-0 font-chivo text-5xl font-bold text-blue-600 dark:text-slate-50 sm:text-6xl">
+          Blog
+        </h1>
+        <Articles route="blog" articles={posts} showDates />
       </div>
     </Layout>
   );
