@@ -1,6 +1,7 @@
 import Button from "../components/button";
 import Layout from "../components/layout";
-import { fetchAPI } from "../lib/api";
+import Seo from "../components/seo";
+import { fetchAPI, fetchGlobal } from "../lib/api";
 
 const handleSubmit = (e) => {
   "use server";
@@ -21,6 +22,7 @@ const handleSubmit = (e) => {
 export default function contact(req, res) {
   return (
     <Layout>
+      <Seo seo={{ metaTitle: "Contact", noindex: true }} />
       <div className="h-full pl-16 md:pl-80 grid grid-cols-1 lg:grid-cols-2 gap-8 pt-24">
         <div className="text-2xl font-chivo text-blue-600 dark:text-slate-50 font-bold mr-8">
           Have a question?
@@ -61,7 +63,7 @@ export default function contact(req, res) {
 }
 
 export async function getStaticProps() {
-  const globalRes = await fetchAPI("/global");
+  const globalRes = await fetchGlobal();
 
   return {
     props: {

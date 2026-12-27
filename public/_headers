@@ -7,3 +7,8 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Keep the pages.dev copy of the site out of search results; the real site
+# is jeremycastillo.net. (Preview deployments already get this by default.)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

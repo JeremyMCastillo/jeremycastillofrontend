@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { absoluteUrl } from '../lib/site';
 
 const links = [
   {
@@ -99,6 +100,7 @@ export default function Links() {
           content="Links for Jeremy Maxwell Castillo, featuring grove, a daily focus timer."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href={absoluteUrl('/links')} />
       </Head>
       <div style={styles.column}>
         <header style={styles.header}>
