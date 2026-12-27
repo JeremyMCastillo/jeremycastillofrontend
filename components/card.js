@@ -28,9 +28,9 @@ const Card = ({ article, route, showDate = false }) => {
       href={`/${route}/${article?.slug}`}
       className="group flex h-full flex-row overflow-hidden rounded-2xl border-2 border-blue-600 bg-white/40 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 dark:border-slate-50 dark:bg-white/5"
     >
-      <div className="aspect-square w-28 shrink-0 self-start overflow-hidden bg-blue-600 sm:w-40">
+      <div className="relative min-h-[7rem] w-28 shrink-0 self-stretch overflow-hidden bg-blue-600 sm:min-h-[10rem] sm:w-40">
         <Image
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           image={image}
           alt={hero.image?.alternativeText || ""}
         />
