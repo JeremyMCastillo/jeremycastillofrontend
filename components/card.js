@@ -2,42 +2,58 @@ import React from "react";
 import Link from "next/link";
 import Image from "./image";
 
-const Card = ({ article, route, className }) => {
-  const defaultTitle = "Title Missing";
-  const cardMediaDimensions = { width: 450, height: 450 };
-  article = article || {};
-  article.hero = article?.hero || { image: null };
+const formatDate = (value) => {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  // UTC keeps the build and the browser on the same day, so hydration matches.
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+};
 
-  const image = {
-    ...(article?.seo?.shareImage || article.hero.image),
-    ...cardMediaDimensions,
-  };
+const Card = ({ article, route, showDate = false }) => {
+  const defaultTitle = "Title Missing";
+  article = article || {};
+  const hero = article.hero || { image: null };
+  const title = hero.title || defaultTitle;
+  const image = article?.seo?.shareImage || hero.image;
+  const date = showDate ? formatDate(article.publishedAt) : null;
 
   return (
-    <div
-      className={`${className || ""} border-collapse border-solid border-2 border-blue-600 dark:border-slate-50 rounded-2xl`}
+    <Link
+      href={`/${route}/${article?.slug}`}
+      className="group flex h-full flex-row overflow-hidden rounded-2xl border-2 border-blue-600 bg-white/40 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 dark:border-slate-50 dark:bg-white/5"
     >
-      <Link
-        className="uk-padding-remove uk-display-inline-block uk-width-large uk-width-2-5@l uk-text-top"
-        href={`/${route}/${article?.slug}`}
-      >
-        <div className="uk-card-media-top md:uk-card-media-left">
-          <Image
-            className="uk-width-large uk-width-medium@l rounded-2xl shadow-lg uk-margin-auto uk-margin-remove-left@m uk-margin-remove-right@m"
-            image={image}
-            alt={article.hero?.title || ""}
-          />
-        </div>
-      </Link>
-      <div className="uk-width-1-1 uk-width-3-5@l uk-display-inline-block">
-        <div className="uk-card-body uk-text-middle p-4">
-          <h3 className="font-chivo text-xl sm:text-2xl md:text-2xl text-blue-600 dark:text-slate-50">
-            {article.hero?.title || defaultTitle}
-          </h3>
-          <p className="pt-12">{article.description}</p>
-        </div>
+      <div className="aspect-square w-28 shrink-0 self-start overflow-hidden bg-blue-600 sm:w-40">
+        <Image
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          image={image}
+          alt={hero.image?.alternativeText || ""}
+        />
       </div>
-    </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-1 p-4 sm:gap-2 sm:p-5">
+        {date && (
+          <time
+            dateTime={article.publishedAt}
+            className="text-xs font-semibold uppercase tracking-wide text-blue-600/70 dark:text-slate-50/70"
+          >
+            {date}
+          </time>
+        )}
+        <h3 className="m-0 p-0 font-chivo text-lg font-bold leading-snug sm:text-xl text-blue-600 dark:text-slate-50">
+          {title}
+        </h3>
+        {article.description && (
+          <p className="m-0 line-clamp-3 text-sm leading-relaxed sm:text-base text-gray-700 dark:text-slate-200">
+            {article.description}
+          </p>
+        )}
+      </div>
+    </Link>
   );
 };
 
