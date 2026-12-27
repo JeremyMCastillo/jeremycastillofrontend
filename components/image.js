@@ -3,7 +3,7 @@ import { useContext } from "react";
 import NextImage from "next/image";
 import { GlobalContext } from "../pages/_app";
 
-const Image = ({ image, className }) => {
+const Image = ({ image, className, alt }) => {
   const defaultSquareSize = 450;
   const globalContext = useContext(GlobalContext);
   const defaultImage = globalContext?.defaultImage || "";
@@ -21,7 +21,7 @@ const Image = ({ image, className }) => {
       width={width}
       height={height}
       src={getStrapiMedia(image?.url ? image : defaultImage)}
-      alt={alternativeText || ""}
+      alt={alternativeText || alt || ""}
     />
   );
 };

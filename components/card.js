@@ -25,13 +25,14 @@ const Card = ({ article, route, className }) => {
           <Image
             className="uk-width-large uk-width-medium@l rounded-2xl shadow-lg uk-margin-auto uk-margin-remove-left@m uk-margin-remove-right@m"
             image={image}
+            alt={article.hero?.title || ""}
           />
         </div>
       </Link>
       <div className="uk-width-1-1 uk-width-3-5@l uk-display-inline-block">
         <div className="uk-card-body uk-text-middle p-4">
           <h3 className="font-chivo text-xl sm:text-2xl md:text-2xl text-blue-600 dark:text-slate-50">
-            {article.hero ? article.hero.title : defaultTitle}
+            {article.hero?.title || defaultTitle}
           </h3>
           <p className="pt-12">{article.description}</p>
         </div>

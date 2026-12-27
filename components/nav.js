@@ -32,6 +32,7 @@ const Nav = ({ categories }) => {
           <Image
             className='rounded-full mb-2 w-24 md:w-48 border-2 border-solid border-black shadow-md'
             image={profilePicture}
+            alt={siteName}
           />
           <h2 className=' text-xl text-white dark:text-white font-chivo font-thin'>
             {siteName}

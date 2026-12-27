@@ -1,8 +1,10 @@
 import Layout from "../components/layout";
+import Seo from "../components/seo";
 
 export default function success() {
     return (
         <Layout>
+            <Seo seo={{ metaTitle: "Message sent", noindex: true }} />
             <div className="pl-16 md:pl-80 flex flex-col gap-8 pt-24 text-center item-center justify-center w-full h-full">
                 <svg className="block w-full h-56" width="347" height="347" viewBox="0 0 347 347" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clipPath="url(#clip0_146_137)">
